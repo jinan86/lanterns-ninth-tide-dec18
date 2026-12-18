@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lanterns of the Ninth Tide — a card duel</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🏮%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles/table.css">
+</head>
+<body>
+<main id="stage" aria-label="Lanterns of the Ninth Tide card game">
+  <canvas id="sea" width="1280" height="720"></canvas>
+
+  <section id="table" class="hidden">
+    <header id="keeper-bar" class="duelist-bar"></header>
+    <div id="keeper-hand" class="hand hand-keeper" aria-label="Keeper hand, face up"></div>
+
+    <div id="arena">
+      <div id="keeper-played" class="played-row"></div>
+      <div id="tide-line">
+        <span id="round-chip">Round 1</span>
+        <span id="banner">Your move — play a card</span>
+        <span id="score-chip">Score 0 : 0</span>
+      </div>
+      <div id="player-played" class="played-row"></div>
+    </div>
+
+    <div id="player-hand" class="hand hand-player" aria-label="Your hand"></div>
+    <footer id="player-bar" class="duelist-bar"></footer>
+    <div id="controls">
+      <button id="end-turn" type="button">End turn <kbd>Space</kbd></button>
+      <button id="restart" type="button">Restart <kbd>R</kbd></button>
+      <button id="mute" type="button">Sound <kbd>M</kbd></button>
+      <span id="hint">Click a card or press 1–6 · ← → select · Enter play</span>
+    </div>
+    <div id="floaters"></div>
+  </section>
+
+  <section id="title-screen">
+    <div class="title-lanterns" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+    <p class="title-kicker">A CARD DUEL ON THE LAST LIGHTHOUSE ROCK</p>
+    <h1>Lanterns of<br>the Ninth Tide</h1>
+    <p class="title-sub">Outlast the Keeper. Her hand is face up — read it, counter it,
+      and chain two cards of one suit to strike with <strong>Resonance +2</strong>.</p>
+    <div id="title-fan"></div>
+    <ul class="title-rules">
+      <li><b>◆ Ember</b> burns · <b>≈ Tide</b> shields · <b>✦ Star</b> mends · <b>♣ Thorn</b> pierces</li>
+      <li>Spend <b>oil</b> to play cards. Shield soaks damage before light does — yours <b>30</b>, hers a worn <b>27</b>.</li>
+      <li>First duelist whose light reaches zero loses the rock — and from round 9, the ninth tide drowns both.</li>
+    </ul>
+    <button id="start" type="button">Light the lanterns <kbd>Enter</kbd></button>
+    <p class="title-controls">Mouse: click a card &nbsp;·&nbsp; Keys: 1–6 play, ← → select, Enter play, Space end turn, R restart, M sound</p>
+  </section>
+
+  <section id="end-screen" class="hidden">
+    <div class="end-card">
+      <p id="end-kicker">THE TIDE TURNS</p>
+      <h2 id="end-title">You hold the rock</h2>
+      <p id="end-text"></p>
+      <div id="end-stats"></div>
+      <button id="again" type="button">Play again <kbd>R</kbd></button>
+    </div>
+  </section>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
